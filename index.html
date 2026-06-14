@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>ציוד מעבדה יד שנייה למכירה</title>
+    <meta name="description" content="קטלוג ציוד מעבדה משומש למכירה - מגוון מכשירים במצב מעולה במחירים אטרקטיביים. צרו קשר לפרטים נוספים.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800&family=Inter:wght@400;600&display=swap');
+
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #111827 50%, #030712 100%);
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.07);
+            --card-hover-border: rgba(99, 102, 241, 0.35);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.12);
+            --green-badge: #10b981;
+            --red-badge: #ef4444;
+            --font-he: 'Heebo', sans-serif;
+            --font-en: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            font-family: var(--font-he);
+            direction: rtl;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        /* Compact Sticky Header optimized for small mobile screens */
+        header {
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        header h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-quick {
+            display: flex;
+            gap: 8px;
+        }
+
+        .contact-bubble {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--card-border);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .contact-bubble:active {
+            background: var(--accent);
+            transform: scale(0.9);
+        }
+
+        .contact-bubble svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .owner-info {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 8px;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 6px;
+        }
+
+        /* Main Container */
+        main {
+            flex: 1;
+            padding: 12px;
+            max-width: 480px; /* Restrict to optimal mobile width */
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Search & Filters */
+        .controls {
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--card-border);
+            padding: 10px 14px;
+            padding-right: 38px;
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: var(--font-he);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            fill: var(--text-secondary);
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 6px;
+        }
+
+        .filter-btn {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            padding: 8px;
+            border-radius: 8px;
+            font-family: var(--font-he);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            color: var(--text-primary);
+            border-color: var(--accent);
+        }
+
+        /* Equipment Cards List */
+        .list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 12px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card-header {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .status-badge {
+            align-self: flex-start;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+
+        .badge-available {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--green-badge);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        .badge-sold {
+            background: rgba(239, 68, 68, 0.12);
+            color: var(--red-badge);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+        }
+
+        .title-he {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .title-en {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            font-family: var(--font-en);
+            direction: ltr;
+            text-align: right;
+        }
+
+        /* Card Body with adaptive aspect-ratio height for phone viewports */
+        .card-body {
+            position: relative;
+            height: 52vw;
+            max-height: 200px;
+            min-height: 160px;
+            width: 100%;
+        }
+
+        .interactive-area {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            perspective: 1000px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px dashed var(--card-border);
+        }
+
+        .interactive-area:active {
+            transform: scale(0.98);
+        }
+
+        .interactive-area.flipped {
+            border-style: solid;
+            border-color: var(--accent);
+        }
+
+        .media-side, .specs-side {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .media-side {
+            z-index: 2;
+            opacity: 1;
+        }
+
+        .media-side.hidden {
+            opacity: 0;
+            z-index: 1;
+            pointer-events: none;
+            transform: scale(0.96);
+        }
+
+        .device-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 6px;
+        }
+
+        /* Zoom Image Button overlay */
+        .zoom-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 10;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--card-border);
+            border-radius: 6px;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .zoom-btn:active {
+            background: var(--accent);
+            transform: scale(0.9);
+        }
+
+        .zoom-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* Copy Specs Button overlay */
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 6px;
+            padding: 4px 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            font-family: var(--font-he);
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:active {
+            background: var(--accent);
+            color: var(--text-primary);
+            border-color: var(--accent);
+            transform: scale(0.95);
+        }
+
+        .copy-btn svg {
+            width: 12px;
+            height: 12px;
+            fill: currentColor;
+        }
+
+        /* Fallback CSS Placeholder for devices without images */
+        .placeholder-side {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255,255,255,0.01) 0%, rgba(255,255,255,0.03) 100%);
+        }
+
+        .placeholder-icon {
+            width: 42px;
+            height: 42px;
+            fill: rgba(255, 255, 255, 0.2);
+        }
+
+        .placeholder-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .tap-hint {
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.85);
+            color: var(--text-primary);
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+            font-weight: 600;
+        }
+
+        .specs-side {
+            z-index: 1;
+            opacity: 0;
+            padding: 12px;
+            direction: ltr;
+            text-align: left;
+            transform: scale(0.96);
+        }
+
+        .specs-side:not(.hidden) {
+            opacity: 1;
+            z-index: 2;
+            transform: scale(1);
+        }
+
+        .specs-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            font-family: var(--font-en);
+            overflow-y: auto;
+            padding-bottom: 16px;
+            padding-top: 14px;
+        }
+
+        .spec-brand {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .spec-model {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 4px;
+        }
+
+        .spec-list {
+            list-style-type: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .spec-list li {
+            font-size: 0.78rem;
+            color: var(--text-primary);
+            position: relative;
+            padding-left: 10px;
+            line-height: 1.25;
+        }
+
+        .spec-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .back-hint {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--accent);
+            color: #a5b4fc;
+        }
+
+        /* Dots layout for multiple images */
+        .carousel-dots {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            z-index: 5;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 4px 8px;
+            border-radius: 10px;
+            backdrop-filter: blur(2px);
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: all 0.25s ease;
+        }
+
+        .dot.active {
+            background: var(--text-primary);
+            transform: scale(1.2);
+        }
+
+        .dot.dot-specs {
+            border-radius: 2px;
+            background: rgba(99, 102, 241, 0.4);
+        }
+
+        .dot.dot-specs.active {
+            background: var(--accent);
+        }
+
+        /* Footer Section */
+        footer {
+            background: rgba(11, 15, 25, 0.95);
+            border-top: 1px solid var(--card-border);
+            padding: 16px 16px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        /* Adjusted back to compact side-by-side alignment */
+        .footer-contacts {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .footer-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .footer-btn:active {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .copyright {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            border: 1px dashed var(--card-border);
+            border-radius: 12px;
+        }
+
+        /* Fullscreen Zoom Modal styling */
+        .modal {
+            position: fixed;
+            z-index: 150;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: rgba(9, 11, 19, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 92%;
+            max-height: 84%;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+            transform: scale(1);
+            transition: transform 0.25s ease;
+        }
+
+        .modal.hidden .modal-content {
+            transform: scale(0.9);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        /* Toast alert styling */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translate(-50%, 40px);
+            background: rgba(99, 102, 241, 0.9);
+            border: 1px solid var(--accent);
+            color: var(--text-primary);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 200;
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.3);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+            direction: rtl;
+        }
+
+        .toast.visible {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header containing contact information -->
+    <header id="main-header">
+        <div class="header-top">
+            <h1>ציוד מעבדה יד שנייה</h1>
+            <div class="contact-quick">
+                <!-- Click to Call -->
+                <a href="tel:0528903109" class="contact-bubble" title="התקשר לסהר" id="btn-call-header">
+                    <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                </a>
+                <!-- Click to Email -->
+                <a href="mailto:Sahary@everafterfoods.com?subject=בירור לגבי ציוד מעבדה למכירה" class="contact-bubble" title="שלח אימייל לסהר" id="btn-email-header">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                </a>
+            </div>
+        </div>
+        <div class="owner-info">
+            <strong>איש קשר:</strong> סהר | <span>052-8903109</span> | <span>Sahary@everafterfoods.com</span>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+        <section class="controls" id="filter-controls">
+            <!-- Search field -->
+            <div class="search-wrapper">
+                <input type="text" id="search" class="search-input" placeholder="חפש לפי שם מכשיר, דגם או יצרן..." aria-label="חיפוש ציוד">
+                <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            </div>
+            
+            <!-- Quick filters -->
+            <div class="filter-row">
+                <button type="button" class="filter-btn active" data-filter="all" id="filter-all">הכל</button>
+                <button type="button" class="filter-btn" data-filter="available" id="filter-available">זמין במלאי</button>
+                <button type="button" class="filter-btn" data-filter="sold" id="filter-sold">נמכרו</button>
+            </div>
+        </section>
+
+        <!-- Dynamic List of Equipment -->
+        <section class="list-container" id="equipment-list"></section>
+    </main>
+
+    <!-- Footer repeating contact information -->
+    <footer id="main-footer">
+        <div class="owner-info" style="justify-content: center;">
+            <h3>פרטי קשר למכירה</h3>
+        </div>
+        <div class="footer-contacts">
+            <a href="tel:0528903109" class="footer-btn" id="btn-call-footer">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                טלפון: 052-8903109
+            </a>
+            <a href="mailto:Sahary@everafterfoods.com?subject=בירור לגבי ציוד מעבדה למכירה" class="footer-btn" id="btn-email-footer">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                אימייל של סהר
+            </a>
+        </div>
+        <div class="copyright">
+            &copy; 2026 כל הזכויות שמורות לסהר. עיצוב פרימיום מותאם למובייל.
+        </div>
+    </footer>
+
+    <!-- Fullscreen Image Zoom Modal -->
+    <div id="image-modal" class="modal hidden" onclick="closeZoomModal()">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modal-img" src="" alt="תמונה מוגדלת">
+    </div>
+
+    <!-- Copied Specs Toast Notification -->
+    <div id="toast" class="toast hidden">המפרט הטכני הועתק בהצלחה!</div>
+
+    <!-- Embedded Javascript for Standalone execution on mobile devices -->
+    <script>
+        const equipmentData = [
+            {
+                id: 1,
+                nameHe: "מיקרוסקופ פלואורסנטי",
+                nameEn: "Fluorescence Microscope",
+                model: "Nikon Eclipse 80i",
+                manufacturer: "Nikon",
+                images: ["images/מיקרוסקופ.png"],
+                status: "available",
+                specs: [
+                    "Optical System: CFI60 Infinity Optical System",
+                    "Illumination: 100W Halogen & Epifluorescence",
+                    "Objectives: Plan Fluor 10x, 20x, 40x, 100x (Oil)",
+                    "Camera Port: Integrated photoport for digital imaging"
+                ]
+            },
+            {
+                id: 2,
+                nameHe: "מקרר מעבדתי שולחני",
+                nameEn: "Benchtop Refrigerator",
+                model: "Infrico LER07S",
+                manufacturer: "Infrico",
+                images: ["images/מקרר מעבדתי שולחני.jpeg", "images/מקרר מעבדתי שולחני 2.jpeg"],
+                status: "available",
+                specs: [
+                    "Temp Range: +2°C to +8°C",
+                    "Capacity: 130 Liters",
+                    "Controller: Digital display with temperature alarms",
+                    "Cooling: Forced air ventilation for temp uniformity"
+                ]
+            },
+            {
+                id: 3,
+                nameHe: "תנור מעבדתי",
+                nameEn: "Laboratory Oven",
+                model: "CARBOLITE PF30 (200)",
+                manufacturer: "Carbolite Gero",
+                images: ["images/תנור מעבדתי.jpeg"],
+                status: "available",
+                specs: [
+                    "Max Temp: 300°C",
+                    "Chamber Volume: 30 Liters",
+                    "Convection: Fan assisted (forced air)",
+                    "Controller: Digital PID microprocessor"
+                ]
+            },
+            {
+                id: 4,
+                nameHe: "קבינת קרוסלינקר וחיטוי UV",
+                nameEn: "UV Crosslinker & Sanitizing Cabinet",
+                model: "XL-1000",
+                manufacturer: "Spectroline",
+                images: ["images/קבינת crosslinker וחיטוי UV.jpeg"],
+                status: "available",
+                specs: [
+                    "UV Wavelength: 254 nm shortwave UV",
+                    "Tubes: 5 x 8-watt UV dual-bipax tubes",
+                    "Exposure Control: Energy (mJ/cm²) or Time (min/sec)",
+                    "Chamber Size: 12\" W x 10\" D x 5\" H"
+                ]
+            },
+            {
+                id: 5,
+                nameHe: "מיני צנטריפוגה (ספין דאון) X3",
+                nameEn: "Mini Centrifuge (Spin Down) X3",
+                model: "Mini-Spin Custom",
+                manufacturer: "DLAB / Generic",
+                images: ["images/מיני צנטריפוגות שולחניות ספין דאון.jpeg"],
+                status: "available",
+                specs: [
+                    "Max Speed: 7,000 RPM (approx. 2,680 x g)",
+                    "Capacity: 8 x 1.5/2.0mL tubes & 2 x PCR strips",
+                    "Operation: Quick spin by closing lid",
+                    "Safety: Electronic braking and lid lock"
+                ]
+            },
+            {
+                id: 6,
+                nameHe: "צנטריפוגה ללוחיות",
+                nameEn: "Mini Plate Centrifuge",
+                model: "MINI-PLATE-1",
+                manufacturer: "Major Science",
+                images: ["images/צנטריפוגה ללוחיות.jpeg"],
+                status: "available",
+                specs: [
+                    "Speed: 2,500 RPM",
+                    "Capacity: 2 x 96-well PCR plates",
+                    "Design: Vertical loading for space saving",
+                    "Features: Quick-spin touchdown button"
+                ]
+            },
+            {
+                id: 7,
+                nameHe: "דסיקטור (זכוכית בלבד)",
+                nameEn: "Desiccator (Glass Only)",
+                model: "Glass Desiccator 250mm",
+                manufacturer: "Duran / Isolab",
+                images: ["images/זכוכית Desiccator.jpeg"],
+                status: "available",
+                specs: [
+                    "Material: Heavy-duty borosilicate 3.3 glass",
+                    "Inner Diameter: 250 mm",
+                    "Connection: Standard ground stopcock flange",
+                    "Accessory: Porcelain plate included"
+                ]
+            },
+            {
+                id: 8,
+                nameHe: "וורטקס ללוחיות מיקרופלט",
+                nameEn: "Multi-MicroPlate Vortex",
+                model: "Multi-MicroPlate Genie",
+                manufacturer: "Scientific Industries",
+                images: ["images/Model Multi-MicroPlate Genie.jpeg"],
+                status: "available",
+                specs: [
+                    "Speed Range: 500 - 3,000 RPM",
+                    "Plate Capacity: Holds up to 4 microplates",
+                    "Orbit: 1.0mm diameter mixing orbit",
+                    "Modes: Continuous or Touch-on operation"
+                ]
+            },
+            {
+                id: 9,
+                nameHe: "מכשיר PCR",
+                nameEn: "PCR Thermal Cycler",
+                model: "MiniAmp Plus Thermal Cycler",
+                manufacturer: "Applied Biosystems / Thermo Fisher",
+                images: ["images/PCR.jpeg"],
+                status: "available",
+                specs: [
+                    "Block Format: 96-well, 0.2 mL",
+                    "Temperature Zones: VeriFlex Block (3 independent zones)",
+                    "Interface: 5.7-inch color touchscreen",
+                    "Ramp Rate: Max block ramp rate 3.5°C/sec"
+                ]
+            },
+            {
+                id: 10,
+                nameHe: "מערכת אלקטרופורזה",
+                nameEn: "Electrophoresis Device",
+                model: "E-Gel™ Power Snap Electrophoresis Device",
+                manufacturer: "Invitrogen / Thermo Fisher",
+                images: ["images/מערכת אלקטרופורזה Invitrogen E-Gel Power Snap.jpeg"],
+                status: "available",
+                specs: [
+                    "Integration: Combined power supply & blue light transilluminator",
+                    "Gel Type: Compatible with E-Gel precast agarose cassettes",
+                    "Run Time: High-speed separation in 10-15 minutes",
+                    "View Mode: Real-time amber filter viewing window"
+                ]
+            },
+            {
+                id: 11,
+                nameHe: "מד pH (ללא אלקטרודות)",
+                nameEn: "pH Meter (Without Electrodes)",
+                model: "SevenEasy pH",
+                manufacturer: "Mettler Toledo",
+                images: ["images/מד pH שולחני Mettler Toledo SevenEasy.jpeg"],
+                status: "available",
+                specs: [
+                    "Measurement Range: pH -2.00 to 16.00",
+                    "Resolution: 0.01 pH / 1 mV",
+                    "Calibration: Up to 3 points with automatic buffer recognition",
+                    "Interface: Large segment LCD screen"
+                ]
+            },
+            {
+                id: 12,
+                nameHe: "מאדה סיבובי (אמבט חימום בלבד)",
+                nameEn: "Rotovap (Heating Bath Only)",
+                model: "Heidolph Hei-VAP",
+                manufacturer: "Heidolph",
+                images: ["images/rotovap (heat bath only).jpeg"],
+                status: "available",
+                specs: [
+                    "Temp Range: 20°C to 210°C (Water/Oil bath)",
+                    "Controller: Digital temperature display and setpoint dial",
+                    "Safety: Overheat protection cut-off at 250°C",
+                    "Volume Capacity: Up to 5 Liters bath volume"
+                ]
+            },
+            {
+                id: 13,
+                nameHe: "מונה תאים אוטומטי",
+                nameEn: "Cell Counter",
+                model: "TC20 Automated Cell Counter",
+                manufacturer: "Bio-Rad",
+                images: ["images/TC20 Automated Cell Counter.jpeg"],
+                status: "available",
+                specs: [
+                    "Count Time: <30 seconds",
+                    "Cell Size Range: 6 to 50 μm diameter",
+                    "Concentration Range: 5 x 10^4 to 1 x 10^7 cells/mL",
+                    "Features: Auto-focus and multi-focal plane analysis"
+                ]
+            },
+            {
+                id: 14,
+                nameHe: "משאבת ואקום דו-דרגתית",
+                nameEn: "Two-Stage Rotary Vane Vacuum Pump",
+                model: "JB Industries DV-142N-250",
+                manufacturer: "JB Industries",
+                images: ["images/משאבת ואקום JB Industries Platinum.jpeg"],
+                status: "available",
+                specs: [
+                    "Flow Rate: 5.0 CFM (142 L/m)",
+                    "Vacuum Level: 15 microns ultimate vacuum",
+                    "Motor: 1/2 HP, 1725 RPM, capacitor start",
+                    "Oil Capacity: 21 oz (approx. 620 mL)"
+                ]
+            },
+            {
+                id: 15,
+                nameHe: "מעמד פיפטות מסתובב שולחני",
+                nameEn: "Benchtop Carousel Stand",
+                model: "Carousel Pipette Stand",
+                manufacturer: "BRAND",
+                images: ["images/Benchtop Carousel Stand.jpeg"],
+                status: "available",
+                specs: [
+                    "Capacity: Holds up to 6 single-channel pipettes",
+                    "Rotation: 360-degree rotating head",
+                    "Base: Non-slip heavy circular base",
+                    "Compatibility: Universal fit for major pipette brands"
+                ]
+            },
+            {
+                id: 16,
+                nameHe: "הומוגנייזר שולחני",
+                nameEn: "Benchtop Homogenizer",
+                model: "HOG-020",
+                manufacturer: "Benchmark Scientific",
+                images: ["images/Benchtop Homogenizer.jpeg"],
+                status: "available",
+                specs: [
+                    "Speed Range: 5,000 to 35,000 RPM",
+                    "Sample Volume: 0.1 mL to 250 mL",
+                    "Motor: High-efficiency 130W motor",
+                    "Dispersing Probe: Stainless steel, autoclavable"
+                ]
+            },
+            {
+                id: 17,
+                nameHe: "מערבל מעבדתי (רוטטור)",
+                nameEn: "Lab Rotator",
+                model: "Lab Rotator 3D",
+                manufacturer: "MRC",
+                images: ["images/Rotator.jpeg"],
+                status: "available",
+                specs: [
+                    "Speed: Variable 10 to 80 RPM",
+                    "Motion: Gentle circular 3D tumbling motion",
+                    "Platform Size: 200 mm x 200 mm non-slip tray",
+                    "Load Capacity: Up to 3.0 kg"
+                ]
+            },
+            {
+                id: 18,
+                nameHe: "מכונת קרח",
+                nameEn: "Ice Maker",
+                model: "XB-10",
+                manufacturer: "Biobase",
+                images: ["images/מכונת קרח מעבדתית XB-10.jpeg"],
+                status: "available",
+                specs: [
+                    "Ice Making Capacity: 10 kg / 24 hours",
+                    "Ice Storage Capacity: 1.5 kg capacity",
+                    "Refrigerant: R134a eco-friendly cooling",
+                    "Design: Compact benchtop layout"
+                ]
+            }
+        ];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const container = document.getElementById("equipment-list");
+            const searchInput = document.getElementById("search");
+            const filterButtons = document.querySelectorAll(".filter-btn");
+
+            let currentFilter = "all";
+            let searchQuery = "";
+
+            function renderList() {
+                container.innerHTML = "";
+                
+                const filtered = equipmentData.filter(item => {
+                    const matchesSearch = item.nameHe.includes(searchQuery) || 
+                                          item.nameEn.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                          item.model.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                          item.manufacturer.toLowerCase().includes(searchQuery.toLowerCase());
+                    
+                    const matchesFilter = currentFilter === "all" || item.status === currentFilter;
+                    
+                    return matchesSearch && matchesFilter;
+                });
+
+                if (filtered.length === 0) {
+                    container.innerHTML = `
+                        <div class="no-results">
+                            לא נמצא ציוד התואם לחיפוש שלך.
+                        </div>
+                    `;
+                    return;
+                }
+
+                filtered.forEach(item => {
+                    const card = document.createElement("div");
+                    card.className = `card ${item.status === 'sold' ? 'sold-card' : ''}`;
+                    
+                    const badgeText = item.status === "available" ? "זמין" : "נמכר";
+                    const badgeClass = item.status === "available" ? "badge-available" : "badge-sold";
+                    const hasImages = item.images && item.images.length > 0;
+                    const imagesCount = hasImages ? item.images.length : 0;
+
+                    card.innerHTML = `
+                        <div class="card-header">
+                            <span class="status-badge ${badgeClass}">${badgeText}</span>
+                            <h3 class="title-he">${item.nameHe}</h3>
+                            <h4 class="title-en">${item.nameEn}</h4>
+                        </div>
+                        
+                        <div class="card-body">
+                            <!-- Dynamic state machine interactive area -->
+                            <div class="interactive-area ${!hasImages ? 'no-image-area' : ''}" 
+                                 onclick="handleCardTap(event, this)" 
+                                 data-images="${encodeURIComponent(JSON.stringify(item.images))}" 
+                                 data-images-count="${imagesCount}"
+                                 data-view-index="0">
+                                 
+                                ${hasImages ? `
+                                    <div class="media-side">
+                                        <!-- Magnify Zoom Button (top left) -->
+                                        <button type="button" class="zoom-btn" onclick="openZoom(event, '${item.images[0]}')">
+                                            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm2.5-4h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg>
+                                        </button>
+                                        
+                                        <img src="${item.images[0]}" alt="${item.nameEn}" class="device-image">
+                                        
+                                        <!-- Dots for multiple images navigation -->
+                                        ${imagesCount > 1 ? `
+                                            <div class="carousel-dots">
+                                                ${item.images.map((_, i) => `<span class="dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
+                                                <span class="dot dot-specs" title="Specs"></span>
+                                            </div>
+                                        ` : ''}
+                                        
+                                        <div class="tap-hint">${imagesCount > 1 ? 'לחץ לתמונה הבאה' : 'לחץ למפרט טכני'}</div>
+                                    </div>
+                                ` : `
+                                    <!-- Clean CSS/SVG placeholder when image is not available -->
+                                    <div class="media-side placeholder-side">
+                                        <svg class="placeholder-icon" viewBox="0 0 24 24">
+                                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 16H6c-.55 0-1-.45-1-1V6c0-.55.45-1 1-1h12c.55 0 1 .45 1 1v12c0 .55-.45 1-1 1zm-4.5-9L11 14l-2-2-3 4h12l-3.5-6z"/>
+                                        </svg>
+                                        <span class="placeholder-text">צילום של המכשיר יעלה בקרוב</span>
+                                        <div class="tap-hint">לחץ למפרט טכני</div>
+                                    </div>
+                                `}
+                                
+                                <div class="specs-side hidden">
+                                    <!-- Copy specs button -->
+                                    <button type="button" class="copy-btn" onclick="copySpecs(event, this)" data-specs="${encodeURIComponent(JSON.stringify({
+                                        manufacturer: item.manufacturer,
+                                        model: item.model,
+                                        specs: item.specs,
+                                        nameHe: item.nameHe,
+                                        nameEn: item.nameEn
+                                    }))}">
+                                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                        <span>העתק מפרט</span>
+                                    </button>
+                                    
+                                    <div class="specs-wrapper">
+                                        <p class="spec-brand"><strong>Manufacturer:</strong> ${item.manufacturer}</p>
+                                        <p class="spec-model"><strong>Model:</strong> ${item.model}</p>
+                                        <ul class="spec-list">
+                                            ${item.specs.map(spec => `<li>${spec}</li>`).join('')}
+                                        </ul>
+                                        
+                                        ${imagesCount > 1 ? `
+                                            <div class="carousel-dots">
+                                                ${item.images.map(() => `<span class="dot"></span>`).join('')}
+                                                <span class="dot dot-specs active" title="Specs"></span>
+                                            </div>
+                                        ` : ''}
+                                        
+                                        <div class="tap-hint back-hint">לחץ לחזרה לתמונה</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+
+            // Interactive step/cycle action
+            window.handleCardTap = (event, element) => {
+                if (event.target.closest('.zoom-btn') || event.target.closest('.copy-btn')) {
+                    return;
+                }
+
+                const imagesList = JSON.parse(decodeURIComponent(element.getAttribute("data-images")));
+                const imagesCount = parseInt(element.getAttribute("data-images-count"));
+                let viewIndex = parseInt(element.getAttribute("data-view-index"));
+
+                const mediaSide = element.querySelector(".media-side");
+                const specsSide = element.querySelector(".specs-side");
+                const deviceImg = element.querySelector(".device-image");
+                const tapHint = element.querySelector(".media-side .tap-hint");
+                const dots = element.querySelectorAll(".dot");
+                const zoomBtn = element.querySelector(".zoom-btn");
+
+                const totalStates = Math.max(imagesCount, 1) + 1;
+                viewIndex = (viewIndex + 1) % totalStates;
+                element.setAttribute("data-view-index", viewIndex);
+
+                if (viewIndex < Math.max(imagesCount, 1)) {
+                    mediaSide.classList.remove("hidden");
+                    specsSide.classList.add("hidden");
+                    element.classList.remove("flipped");
+                    
+                    if (imagesCount > 0 && deviceImg) {
+                        deviceImg.src = imagesList[viewIndex];
+                        if (zoomBtn) {
+                            zoomBtn.setAttribute("onclick", `openZoom(event, '${imagesList[viewIndex]}')`);
+                        }
+                        if (viewIndex === imagesCount - 1) {
+                            tapHint.innerText = "לחץ למפרט טכני";
+                        } else {
+                            tapHint.innerText = "לחץ לתמונה הבאה";
+                        }
+                    } else if (tapHint) {
+                        tapHint.innerText = "לחץ למפרט טכני";
+                    }
+                } else {
+                    mediaSide.classList.add("hidden");
+                    specsSide.classList.remove("hidden");
+                    element.classList.add("flipped");
+                }
+
+                if (dots.length > 0) {
+                    dots.forEach((dot, idx) => {
+                        if (idx === viewIndex) {
+                            dot.classList.add("active");
+                        } else {
+                            dot.classList.remove("active");
+                        }
+                    });
+                }
+            };
+
+            window.openZoom = (event, imgSrc) => {
+                event.stopPropagation();
+                const modal = document.getElementById("image-modal");
+                const modalImg = document.getElementById("modal-img");
+                
+                modalImg.src = imgSrc;
+                modal.classList.remove("hidden");
+                document.body.style.overflow = "hidden";
+            };
+
+            window.closeZoomModal = () => {
+                const modal = document.getElementById("image-modal");
+                modal.classList.add("hidden");
+                document.body.style.overflow = "";
+            };
+
+            window.copySpecs = (event, button) => {
+                event.stopPropagation();
+                const data = JSON.parse(decodeURIComponent(button.getAttribute("data-specs")));
+                
+                const copyText = `מפרט טכני: ${data.nameHe} (${data.nameEn})
+יצרן (Manufacturer): ${data.manufacturer}
+דגם (Model): ${data.model}
+תכונות עיקריות:
+${data.specs.map(spec => `- ${spec}`).join('\n')}`;
+
+                navigator.clipboard.writeText(copyText).then(() => {
+                    const toast = document.getElementById("toast");
+                    toast.classList.remove("hidden");
+                    toast.classList.add("visible");
+                    
+                    setTimeout(() => {
+                        toast.classList.remove("visible");
+                        setTimeout(() => toast.classList.add("hidden"), 300);
+                    }, 2000);
+                }).catch(err => {
+                    console.error("Failed to copy specs: ", err);
+                });
+            };
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    filterButtons.forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    currentFilter = btn.dataset.filter;
+                    renderList();
+                });
+            });
+
+            searchInput.addEventListener("input", (e) => {
+                searchQuery = e.target.value;
+                renderList();
+            });
+
+            renderList();
+        });
+    </script>
+</body>
+</html>
